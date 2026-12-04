@@ -4,7 +4,7 @@ FROM rust:1.99-alpine AS builder
 
 ARG ANKI_VERSION
 
-RUN apk update && apk add --no-cache build-base protobuf && rm -rf /var/cache/apk/*
+RUN apk add --no-cache build-base protobuf
 
 RUN cargo install --git https://github.com/ankitects/anki.git \
 --tag ${ANKI_VERSION} \
@@ -21,7 +21,7 @@ ENV PGID=1000
 
 COPY --from=builder /anki-server/bin/anki-sync-server /usr/local/bin/anki-sync-server
 
-RUN apk update && apk add --no-cache bash su-exec && rm -rf /var/cache/apk/*
+RUN apk add --no-cache su-exec
 
 
 EXPOSE 8080
