@@ -1,0 +1,4 @@
+# Allow-list: only entrypoint.sh is copied into the image (the binary is
+# built from the upstream Anki repo inside the builder stage).
+*
+!entrypoint.sh
