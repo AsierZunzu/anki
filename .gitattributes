@@ -1,0 +1,3 @@
+# Check out text files with LF on every OS. Scripts with CRLF break the
+# shebang, so an image built from a Windows clone cannot start.
+* text=auto eol=lf
