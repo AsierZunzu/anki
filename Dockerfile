@@ -31,6 +31,11 @@ COPY --chmod=755 entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["anki-sync-server"]
 
+# anki-sync-server runs as PID 1 (su-exec execs it) and handles SIGINT but not
+# SIGTERM, which PID 1 ignores by default: `docker stop` waited out the grace
+# period and SIGKILLed it. SIGINT makes it exit cleanly right away.
+STOPSIGNAL SIGINT
+
 # Use the built-in healthcheck to avoid noisy HTTP log entries on every probe.
 # The --healthcheck flag exits 0 if the server is healthy, 1 otherwise, and
 # produces no stdout output.
